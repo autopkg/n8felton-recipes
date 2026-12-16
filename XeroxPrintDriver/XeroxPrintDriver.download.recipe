@@ -8,6 +8,8 @@
 	<string>com.github.n8felton.download.xerox.printdriver</string>
 	<key>Input</key>
 	<dict>
+		<key>CONTENT_ID</key>
+		<string>172139</string>
 		<key>NAME</key>
 		<string>Xerox Print Driver</string>
 	</dict>
@@ -18,21 +20,10 @@
 		<dict>
 			<key>Arguments</key>
 			<dict>
-				<key>re_pattern</key>
-				<string>content.*[^\d](?P&lt;content_id&gt;\d+)[^\d]*macOS Print Driver Installer</string>
-				<key>url</key>
-				<string>https://www.support.xerox.com/en-us/product/versalink-c7020-c7025-c7030/downloads?platform=macosx27&amp;language=en</string>
-			</dict>
-			<key>Processor</key>
-			<string>URLTextSearcher</string>
-		</dict>
-		<dict>
-			<key>Arguments</key>
-			<dict>
 				<key>prefetch_filename</key>
 				<true/>
 				<key>url</key>
-				<string>https://www.support.xerox.com/download/%content_id%</string>
+				<string>https://www.support.xerox.com/download/%CONTENT_ID%</string>
 			</dict>
 			<key>Processor</key>
 			<string>URLDownloader</string>
