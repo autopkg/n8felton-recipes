@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Description</key>
+	<string>Downloads the latest version of adacli and verifies the published SHA-256 checksum.
+
+Valid ARCH values:
+- arm64 (default)
+- x64
+</string>
+	<key>Identifier</key>
+	<string>com.github.n8felton.adacli.download</string>
+	<key>Input</key>
+	<dict>
+		<key>ARCH</key>
+		<string>arm64</string>
+		<key>BASE_URL</key>
+		<string>https://static.ada.support/adacli/latest</string>
+		<key>NAME</key>
+		<string>adacli</string>
+	</dict>
+	<key>MinimumVersion</key>
+	<string>2.3</string>
+	<key>Process</key>
+	<array>
+		<dict>
+			<key>Arguments</key>
+			<dict>
+				<key>re_pattern</key>
+				<string>^(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)\s*$</string>
+				<key>result_output_var_name</key>
+				<string>version</string>
+				<key>url</key>
+				<string>%BASE_URL%/VERSION</string>
+			</dict>
+			<key>Processor</key>
+			<string>URLTextSearcher</string>
+		</dict>
+		<dict>
+			<key>Arguments</key>
+			<dict>
+				<key>re_pattern</key>
+				<string>(?m)^([0-9a-f]{64})[ \t]+adacli-darwin-%ARCH%\.tar\.gz\s*$</string>
+				<key>result_output_var_name</key>
+				<string>expected_sha256</string>
+				<key>url</key>
+				<string>%BASE_URL%/SHA256SUMS</string>
+			</dict>
+			<key>Processor</key>
+			<string>URLTextSearcher</string>
+		</dict>
+		<dict>
+			<key>Arguments</key>
+			<dict>
+				<key>filename</key>
+				<string>%NAME%-%ARCH%-%version%.tar.gz</string>
+				<key>url</key>
+				<string>%BASE_URL%/adacli-darwin-%ARCH%.tar.gz</string>
+			</dict>
+			<key>Processor</key>
+			<string>URLDownloader</string>
+		</dict>
+		<dict>
+			<key>Processor</key>
+			<string>EndOfCheckPhase</string>
+		</dict>
+		<dict>
+			<key>Arguments</key>
+			<dict>
+				<key>pathname</key>
+				<string>%pathname%</string>
+				<key>sha256checksum</key>
+				<string>%expected_sha256%</string>
+			</dict>
+			<key>Processor</key>
+			<string>com.github.n8felton.shared/SHA256Checksum</string>
+		</dict>
+	</array>
+</dict>
+</plist>
